@@ -1,0 +1,38 @@
+name: Update Moon Phase
+
+on:
+  schedule:
+    # Off the top of the hour: GitHub delays or drops scheduled runs queued at :00 under load
+    - cron: '7 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  update-moon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        # Pinned so a new ephem release cannot change the card without a commit
+        run: pip install ephem==4.2.1
+
+      - name: Generate moon SVG
+        # The script lives next to this workflow, not in the repo root
+        run: python .github/workflows/generate_moon.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add moon.svg
+          git diff --cached --quiet || git commit -m "chore: update moon phase"
+          git push
