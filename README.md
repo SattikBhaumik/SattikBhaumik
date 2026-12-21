@@ -20,16 +20,6 @@ I'm a **Physics and Computer Science student** at **Minerva University**, with r
 
 <sub>Badge colours follow the stellar spectral sequence: O → A → G → K → M.</sub>
 
-## 🌙 Today's Moon
-
-<div align="center">
-
-<p><img src="moon.svg" alt="Today's Moon phase, illumination, age and constellation, updated daily" /></p>
-
-<p><sub>Recomputed every day at 00:07 UTC by a GitHub Action (PyEphem ephemeris).</sub></p>
-
-</div>
-
 ## 📡 GitHub Telemetry
 
 <div align="center">
